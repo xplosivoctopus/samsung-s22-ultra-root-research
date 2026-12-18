@@ -54,7 +54,7 @@ Unsigned output: `s22-diagnostics-unsigned.apk`. This is a build/checking artifa
 
 ## Experimental signing
 
-An experimental APK must still have a valid Android signature. **No signing key or password is included in the source or release assets.** The supplied experimental APK uses a newly generated, task-owned self-signed RSA key, not the original diagnostic key, a platform key, a public Android debug key, Play App Signing or any trusted production signing chain. The app is not debuggable, despite the convenience flag being named `--debug-sign`.
+An experimental APK must still have a valid Android signature. **No signing key or password is included in the source or release assets.** A locally built experimental APK may use a newly generated, task-owned self-signed RSA key rather than the original diagnostic key, a platform key, a public Android debug key, Play App Signing or any trusted production signing chain. The app is not debuggable, despite the convenience flag being named `--debug-sign`.
 
 Prepare a private signing directory outside the source export and all build/release output directories. Restrict it to your account (0700 directory/0600 files on Unix; owner-only ACLs on Windows). Set a new strong password using your secret manager or private environment provisioning, not in a shared command, shell history, log or source file. `ANDROID_SIGNING_PASSWORD` below is the **environment variable name**, never a literal password. Set `EXPERIMENTAL_KEYSTORE` to a nonexistent key file in that directory:
 
@@ -68,7 +68,7 @@ PowerShell uses `$env:ANDROID_SDK_ROOT`, `$env:JAVA_HOME`, `$env:BUILD_OUTPUT` a
 
 Only password **variable names** are passed to `keytool`/`apksigner` (`:env` / `env:`); values remain in the process environment. The owner must provision and retain passwords and key recovery privately. Do not publish keys or passwords, including test keys. Keep the same key if you intend compatible future updates; a newly generated key is a different signing identity.
 
-The signed output is `s22-diagnostics-experimental.apk`. The build also retains the unsigned artifact and intermediate files privately. Distribute only the single selected signed APK, not duplicate unsigned/intermediate APKs or the private keystore. The wrapper verifies its signature with the installed apksigner and records the signer-certificate SHA-256 digest.
+The signed output is `s22-diagnostics-experimental.apk`. The build also retains the unsigned artifact and intermediate files privately. If an APK is later approved for distribution, distribute only the selected signed APK, not duplicate unsigned/intermediate APKs or the private keystore. The wrapper verifies its signature with the installed apksigner and records the signer-certificate SHA-256 digest.
 
 ## Tests and verification scope
 
