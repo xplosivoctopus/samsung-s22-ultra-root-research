@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "s22-root-research-toolkit"
+version = "0.1.0a1"
+description = "Privacy-minimized offline compatibility and authorized Android root diagnostics"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSES/MIT.txt"]
+authors = [{name = "Xplosiv Octopus"}]
+dependencies = []
+
+[project.scripts]
+s22-toolkit = "s22toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["s22toolkit*"]
+
+[tool.setuptools]
+include-package-data = false

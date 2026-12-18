@@ -1,0 +1,11 @@
+{
+  "model": "SM-S908U",
+  "region": "US",
+  "csc": "CHA",
+  "firmware": "S908USQU8GYJ1",
+  "android": "16",
+  "one_ui": "8",
+  "kernel": "5.10.236",
+  "flash_locked": "1",
+  "device_state": "locked"
+}

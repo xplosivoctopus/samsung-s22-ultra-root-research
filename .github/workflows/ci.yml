@@ -1,0 +1,61 @@
+name: Toolkit checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  python:
+    name: Python ${{ matrix.python }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.12', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install from source
+        run: python -m pip install .
+      - name: Test parsers, transports and release packaging
+        run: python -m unittest discover -s tests -v
+      - name: Exercise installed command outside checkout
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          python -m s22toolkit --help
+          s22-toolkit --help
+  android:
+    name: Android host tests and unsigned SDK build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install declared SDK packages
+        shell: bash
+        run: |
+          set +o pipefail
+          yes | sdkmanager --licenses > /dev/null
+          set -o pipefail
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Android wrapper and manifest tests
+        run: python -m unittest discover -s android/tests -p 'test_*.py' -v
+      - name: Java parser and bounded-execution host tests
+        shell: bash
+        run: python android/tests/host_tests.py --java-home "$JAVA_HOME" --output "$RUNNER_TEMP/android-host-tests"
+      - name: Build and inspect unsigned APK without a device
+        shell: bash
+        run: python android/build.py --sdk-root "$ANDROID_HOME" --java-home "$JAVA_HOME" --build-tools 36.0.0 --platform android-36 --output "$RUNNER_TEMP/android-unsigned"

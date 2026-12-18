@@ -2,7 +2,7 @@
 
 ## Firmware adaptation
 
-The December 2026 sessions targeted the [device configuration in the README](README.md#tested-device). It used sarabpal-dev's IonStack-S22U implementation as its base and madt3k's IonStack-S22U1 work as comparison material. The original vulnerability and exploitation approach are upstream work; my contribution was the GYJ1 adaptation, compatibility analysis, integration and validation.
+The December 2026 sessions targeted the [device configuration in the README](../README.md#tested-device). It used sarabpal-dev's IonStack-S22U implementation as its base and madt3k's IonStack-S22U1 work as comparison material. The original vulnerability and exploitation approach are upstream work; my contribution was the GYJ1 adaptation, compatibility analysis, integration and validation.
 
 The target needed to match the actual stock firmware rather than inherit assumptions from another S22-family profile. The stock kernel, configuration, build identity and extracted symbols informed that analysis. The adaptation also addressed Windows tooling compatibility, exact-build checks, restoration of diagnostic tracing state and temporary-helper access boundaries.
 
@@ -85,5 +85,5 @@ The optional report path may be overwritten. Parsing can finish successfully eve
 ## Sources
 
 - [Samsung SM-S908U update record](https://doc.samsungmobile.com/SM-S908U/022110220322/wel.html), identifying GYJ1 as Android 16 / One UI 8.0.
-- [Pinned upstream source revisions and original notice](NOTICE).
+- [Pinned upstream source revisions and original notice](../NOTICE).
 - The device observations summarized here come from the completed private research record and the three published capture derivatives, not a newly performed device test.
