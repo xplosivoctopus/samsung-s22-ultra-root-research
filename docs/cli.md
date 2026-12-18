@@ -1,9 +1,8 @@
 # Python CLI
 
-Python 3.10 or later; runtime uses only the standard library. Install a built wheel
-with `python -m pip install s22_root_research_toolkit-0.1.0a1-py3-none-any.whl`.
+Python 3.10 or later; runtime uses only the standard library. No wheel is currently published. From a source checkout, install with `python -m pip install .`, or run without installation using `PYTHONPATH=src python -m s22toolkit`. If a reviewed wheel is published later, install the exact downloaded filename shown in that release.
+
 Both `s22-toolkit` and `python -m s22toolkit` expose the same commands.
-From a checkout use `PYTHONPATH=src python -m s22toolkit`.
 Each command has `--help`; `--version` prints the toolkit version.
 
 ```sh

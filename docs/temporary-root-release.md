@@ -1,12 +1,10 @@
 # Temporary-root release status
 
-## Objective
+## Completed research and public-release scope
 
-The intended first rooting release is narrowly scoped to a previously unrooted, owner-authorized **SM-S908U** running **S908USQU8GYJ1**, Android 16, One UI 8, kernel 5.10.236, bootloader revision 8, and a locked bootloader.
+Temporary root was successfully demonstrated on an owner-authorized **SM-S908U** running **S908USQU8GYJ1**, Android 16, One UI 8, kernel 5.10.236, bootloader revision 8, with its locked bootloader unchanged. The completed session also demonstrated KernelSU Next managed access, application-level root, authorization revocation, and manual restoration of temporary root after a restart.
 
-Success means that this exact supported device can obtain temporary root through a reviewed public implementation, initialize KernelSU Next managed superuser access, demonstrate functional application-level root, and follow documented steps to return to the original unrooted state.
-
-**Current status: not satisfied.** Historical research demonstrated the outcome, but the public repository does not yet include an approved root-acquisition implementation.
+**Public rooting-package status: not released.** The research accomplishment is established, but the public repository does not yet contain an approved implementation that reproduces it for another previously unrooted supported device. A public release must include reviewed components, exact compatibility checks, functional validation, and a documented return to the original unrooted state.
 
 ## What the private release review established
 
