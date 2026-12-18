@@ -1,0 +1,50 @@
+Upstream attribution
+====================
+
+Xplosiv Octopus's contribution is the GYJ1-specific adaptation, compatibility
+investigation, integration, validation and publication. The original IonStack
+vulnerability research and KernelSU Next implementation belong to their authors.
+
+Inspected source revisions:
+
+IonStack-S22U — sarabpal-dev
+76e4586ca1a68889bbbc82ebd5288edd16ff8200
+https://github.com/sarabpal-dev/IonStack-S22U/tree/76e4586ca1a68889bbbc82ebd5288edd16ff8200
+Apache License 2.0; original notice reproduced below.
+
+IonStack-S22U1 — madt3k (comparison material)
+588d8c25939be043b8d05b91117c326237bd2a6b
+https://github.com/madt3k/IonStack-S22U1/tree/588d8c25939be043b8d05b91117c326237bd2a6b
+Apache License 2.0.
+
+KernelSU Next Samsung research fork — sarabpal-dev
+fed006e620bf699e63fb3c4c3276bc64b2c94bb6
+https://github.com/sarabpal-dev/KernelSU-Next/tree/fed006e620bf699e63fb3c4c3276bc64b2c94bb6
+The root LICENSE contains GNU GPL v3 text; kernel/LICENSE contains GNU GPL v2
+text. The kernel declares GPL module metadata. These source-location facts are
+not a blanket license determination for every upstream file.
+
+KernelSU Next and its contributors:
+https://github.com/KernelSU-Next/KernelSU-Next
+Historical upstream reference: https://github.com/rifsxd/KernelSU-Next
+
+No upstream exploitation implementation, derived exploit patch, APK, kernel
+module or firmware is bundled. Full license texts remain available at the
+pinned source revisions above. No upstream license is applied to unrelated
+original XO materials. Source pins do not establish independently reproduced
+external binaries.
+
+Original IonStack-S22U notice (unchanged, reproduced for attribution reference)
+----------------------------------------------------------------------------
+IonStack-S22U
+Copyright 2026 sarabpal-dev (https://github.com/sarabpal-dev)
+
+This product includes software developed by sarabpal-dev (https://github.com/sarabpal-dev/IonStack-S22U).
+
+Portions of this software are based on:
+- NebuSec/CyberMeowfia — IonStack/CVE-2026-43499/exploit (Apache-2.0)
+  https://github.com/NebuSec/CyberMeowfia/tree/b850d3bddc74c3328d5fbcc0568d21962b55d949/IonStack/CVE-2026-43499/exploit
+- BuSung-dev/CVE-2026-43499-S25U (Apache-2.0)
+  https://github.com/BuSung-dev/CVE-2026-43499-S25U
+- F-19-F/IonStackQuest3
+  https://github.com/F-19-F/IonStackQuest3
