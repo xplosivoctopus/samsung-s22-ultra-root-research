@@ -24,5 +24,13 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertNotIn('secrets.', text)
 
 
+    def test_android_uses_declared_preinstalled_sdk_image(self):
+        android = WORKFLOW.read_text(encoding='utf-8').split('  android:\n', 1)[1]
+        self.assertIn('runs-on: ubuntu-24.04', android)
+        self.assertIn('test -f "$ANDROID_HOME/platforms/android-36/android.jar"', android)
+        self.assertIn('test -d "$ANDROID_HOME/build-tools/36.0.0"', android)
+        self.assertNotIn('sdkmanager ', android)
+
+
 if __name__ == '__main__':
     unittest.main()
