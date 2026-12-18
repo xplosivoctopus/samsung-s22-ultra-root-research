@@ -2,7 +2,7 @@
 
 ## Firmware adaptation
 
-The December 2026 sessions targeted the [device configuration in the README](../README.md#tested-device). It used sarabpal-dev's IonStack-S22U implementation as its base and madt3k's IonStack-S22U1 work as comparison material. The original vulnerability and exploitation approach are upstream work; my contribution was the GYJ1 adaptation, compatibility analysis, integration and validation.
+The December 2026 sessions targeted the [device configuration in the README](../README.md#initial-supported-configuration). It used sarabpal-dev's IonStack-S22U implementation as its base and madt3k's IonStack-S22U1 work as comparison material. The original vulnerability and exploitation approach are upstream work; my contribution was the GYJ1 adaptation, compatibility analysis, integration and validation.
 
 The target needed to match the actual stock firmware rather than inherit assumptions from another S22-family profile. The stock kernel, configuration, build identity and extracted symbols informed that analysis. The adaptation also addressed Windows tooling compatibility, exact-build checks, restoration of diagnostic tracing state and temporary-helper access boundaries.
 
