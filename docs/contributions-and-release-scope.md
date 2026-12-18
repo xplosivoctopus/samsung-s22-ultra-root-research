@@ -2,7 +2,7 @@
 
 I built this research on existing IonStack and KernelSU Next work. My contribution is the firmware-specific adaptation, compatibility investigation, integration, validation, original diagnostic utilities and application experiments—not the underlying vulnerability research or KernelSU implementation.
 
-The `v0.1.0-alpha` toolkit is a deliberately narrower release than the original research workspace. Its public scope is read-only diagnostics, offline profile/ABI analysis and an ordinary Android app using a supported, already-installed `su` interface. It is not a root installer, persistence mechanism, bootloader unlocker or carrier unlocker. The app cannot acquire root on an unrooted device.
+The project’s primary objective is a responsible temporary-root release for the exact tested configuration. The unpublished `v0.1.0-alpha` toolkit is a supporting subset, not completion of that objective. Its public scope is read-only diagnostics, offline profile/ABI analysis, and an ordinary Android app using a supported, already-installed `su` interface. It cannot acquire root on an unrooted device. The current release path and blockers are tracked in [Temporary-root release status](temporary-root-release.md).
 
 ## Contribution ledger
 
@@ -28,9 +28,9 @@ The source comparison used these exact revisions:
 
 [NOTICE](../NOTICE) preserves the upstream credits, including NebuSec/CyberMeowfia, BuSung-dev and F-19-F. My original utility/application code is MIT-licensed within the stated license scope; original prose and capture contributions use CC BY 4.0. Neither grant relicenses upstream implementations, proprietary firmware or third-party material depicted in captures.
 
-## What remains outside the alpha
+## What remains before a rooting release
 
-The withheld adaptation is a substantial contribution, not an implication that the whole original project is released or complete. Upstream coordination remains an owner decision; no coordination outcome is claimed here.
+The withheld adaptation is the substantial enabling contribution required by the historical temporary-root path. It is not omitted because diagnostics are an adequate substitute. Two independent private builds have now reproduced the historical successful artifacts byte-for-byte from the pinned upstream source and exact reviewed delta. It remains private because the exact target profile and compatibility-stage change still require security, redistribution, and upstream-coordination review. No coordination outcome is claimed here.
 
 Earlier failed builds and restricted native diagnostics were intermediate experiments. Later recorded managed-root and normal-Activity results are distinct historical observations, not a newly repeated test or a reproducible kernel-binary build. The [research record](research.md) retains those phase distinctions and unresolved behavior.
 

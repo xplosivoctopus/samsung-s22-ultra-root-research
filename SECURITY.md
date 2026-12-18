@@ -1,6 +1,6 @@
 # Security and privacy
 
-The public toolkit analyzes local inputs and diagnoses an existing, user-authorized root environment. It does not acquire root, flash firmware, unlock a bootloader or change SELinux policy. The optional ordinary `su` identity check is an explicit request to an already installed root manager, not an exploit or authorization bypass.
+The project is working toward a reviewed temporary-root release for one exact firmware configuration. The current public code remains supporting diagnostics only: it analyzes local inputs and diagnoses an existing, user-authorized root environment. It does not acquire root, flash firmware, unlock a bootloader, or change SELinux policy. The optional ordinary `su` identity check is an explicit request to an already installed root manager, not an exploit or authorization bypass.
 
 ## Reporting
 
@@ -16,4 +16,4 @@ Ordinary issues may contain minimal sanitized reports and synthetic reproduction
 - Build signing material stays outside version control and release assets. An experimental diagnostic APK is not proof of a production signing or update lifecycle.
 - Automated host tests, APK builds and signature checks are separate from physical-device testing. New build artifacts must not inherit claims from an older diagnostic build merely because the source is related.
 
-Firmware-specific exploit adaptations and direct privileged-driver probes are intentionally outside this release. Their disposition and original contributions are documented in [the release-scope inventory](docs/contributions-and-release-scope.md). Upstream coordination and any broader distribution need a separate review; this release does not announce a newly discovered vulnerability.
+Firmware-specific adaptations and direct privileged-driver probes remain outside the public repository while private release review and upstream coordination are pending. Their disposition and original contributions are documented in [the release-scope inventory](docs/contributions-and-release-scope.md), and the concrete gates are tracked in [Temporary-root release status](docs/temporary-root-release.md). Do not post target profiles, offsets, patches, payloads, firmware-derived data, crash logs, or operational reproduction steps in public issues. This project does not claim discovery of the upstream vulnerability.
