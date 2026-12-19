@@ -30,11 +30,16 @@ Public rooting package pending release.
 
 ## Screenshots
 
+<details>
+<summary>View screenshots</summary>
+
 ![KernelSU Next reports Working](images/kernelsu-next-working.webp)
 
 ![An ordinary Android application displays uid=0(root)](images/ordinary-app-root-identity.webp)
 
 ![The test application's Superuser permission is switched off](images/superuser-permission-revoked.webp)
+
+</details>
 
 ## Limitations
 
